@@ -8,12 +8,12 @@ export function Hero() {
   return (
     <section
       id="inicio"
-      className="relative overflow-hidden bg-navy-50/40 pt-28 sm:pt-32"
+      className="relative overflow-hidden bg-navy-50/40 pt-24 sm:pt-28"
     >
       <div className="pointer-events-none absolute inset-0 grid-pattern [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
       <div className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-electric-100/40 blur-3xl" />
 
-      <Container className="relative pb-16 sm:pb-24">
+      <Container className="relative pb-12 sm:pb-20">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
           <div className="flex flex-col items-start gap-6">
             <Reveal>

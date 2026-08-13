@@ -44,7 +44,7 @@ const problems = [
 
 export function Problems() {
   return (
-    <section id="problemas" className="bg-white py-20 sm:py-28">
+    <section id="problemas" className="bg-white py-16 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="El problema"

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Send, MessageCircle } from "lucide-react";
-import { siteConfig, whatsappUrl } from "@/lib/site";
+import { Send } from "lucide-react";
+import { whatsappUrl } from "@/lib/site";
 
 type Fields = {
   nombre: string;
@@ -100,10 +100,6 @@ export function ContactForm() {
     window.open(url, "_blank", "noopener,noreferrer");
     setSubmitting(false);
   }
-
-  const mailtoHref = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-    "Consulta desde keylytics.com.ar"
-  )}&body=${encodeURIComponent(buildMessage(values))}`;
 
   return (
     <form
@@ -233,11 +229,8 @@ export function ContactForm() {
       </button>
 
       <p className="mt-3 text-center text-xs text-navy-400">
-        Al enviar, se abre WhatsApp con tu consulta ya redactada. ¿Preferís email?{" "}
-        <a href={mailtoHref} className="font-semibold text-electric hover:underline">
-          Enviar por email
-        </a>
-        .
+        Al enviar, se abre WhatsApp con tu consulta ya redactada. No se guardan
+        datos en ningún servidor.
       </p>
     </form>
   );

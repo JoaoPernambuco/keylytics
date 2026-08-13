@@ -32,7 +32,7 @@ const steps = [
 
 export function Process() {
   return (
-    <section id="como-trabajamos" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <section id="como-trabajamos" className="scroll-mt-20 bg-white py-16 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="Cómo trabajamos"

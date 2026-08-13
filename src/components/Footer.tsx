@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, MessageCircle, Mail } from "lucide-react";
+import { Instagram, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { siteConfig, whatsappUrl } from "@/lib/site";
 import { navLinks } from "@/lib/nav";
@@ -79,15 +79,6 @@ export function Footer() {
               >
                 <MessageCircle className="h-4 w-4 shrink-0" />
                 {siteConfig.whatsappDisplay}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="inline-flex items-center gap-2 text-navy-200 transition-colors hover:text-white"
-              >
-                <Mail className="h-4 w-4 shrink-0" />
-                {siteConfig.email}
               </a>
             </li>
             <li>
