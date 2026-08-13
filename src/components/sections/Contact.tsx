@@ -1,4 +1,4 @@
-import { MessageCircle, Mail, Clock } from "lucide-react";
+import { MessageCircle, Clock } from "lucide-react";
 import { Container } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -7,7 +7,7 @@ import { siteConfig, whatsappUrl } from "@/lib/site";
 
 export function Contact() {
   return (
-    <section id="contacto" className="scroll-mt-20 bg-white py-20 sm:py-28">
+    <section id="contacto" className="scroll-mt-20 bg-white py-16 sm:py-24">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
           <div className="flex flex-col gap-6">
@@ -35,13 +35,6 @@ export function Contact() {
                   Escribir por WhatsApp
                 </Button>
                 <div className="mt-2 flex flex-col gap-3 text-sm text-navy-600">
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-2 hover:text-navy"
-                  >
-                    <Mail className="h-4 w-4 text-electric" />
-                    {siteConfig.email}
-                  </a>
                   <span className="inline-flex items-center gap-2">
                     <MessageCircle className="h-4 w-4 text-electric" />
                     {siteConfig.whatsappDisplay}

@@ -13,9 +13,10 @@ export const siteConfig = {
   whatsappDisplay: "+54 9 11 2310 5671",
   whatsappMessage:
     "Hola, vi la página de Keylytics y quisiera consultar por una solución para mi empresa.",
-  // Canal oficial (Instagram). Reemplazar por el usuario real cuando se confirme.
+  // Canal oficial de Instagram.
   instagram: "https://www.instagram.com/keylytics",
-  email: "hola@keylytics.com.ar",
+  // Aún no hay email de contacto oficial: el canal principal es WhatsApp.
+  email: null as string | null,
 } as const;
 
 export function whatsappUrl(message: string = siteConfig.whatsappMessage) {

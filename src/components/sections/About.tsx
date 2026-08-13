@@ -15,7 +15,7 @@ export function About() {
   return (
     <section
       id="nosotros"
-      className="relative scroll-mt-20 overflow-hidden bg-white py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden bg-white py-16 sm:py-24"
     >
       <Container>
         <div className="relative overflow-hidden rounded-3xl border border-navy-100 bg-navy-950 px-6 py-14 text-white sm:px-12 sm:py-20">

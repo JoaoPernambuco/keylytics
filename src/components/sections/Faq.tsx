@@ -47,7 +47,7 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="scroll-mt-20 bg-navy-50/50 py-20 sm:py-28">
+    <section id="faq" className="scroll-mt-20 bg-navy-50/50 py-16 sm:py-24">
       <Container>
         <SectionHeading
           eyebrow="Preguntas frecuentes"

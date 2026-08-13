@@ -1,37 +1,65 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { cn } from "@/lib/cn";
 
 type RevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
-  as?: "div" | "section" | "li" | "article";
+  as?: "div" | "section" | "li" | "article" | "ol" | "ul";
 };
 
 /**
- * Aparición suave al hacer scroll. Respeta prefers-reduced-motion:
- * si el usuario lo pide, renderiza estático sin transform ni opacidad animada.
+ * Aparición suave al hacer scroll, robusta y sin dependencias:
+ * - IntersectionObserver muestra el contenido al entrar en viewport.
+ * - Fallback por timeout: si el observer no dispara (o falla el JS de scroll),
+ *   el contenido SIEMPRE se muestra. Nunca queda invisible.
+ * - Respeta prefers-reduced-motion vía CSS (.reveal).
  */
-export function Reveal({ children, className, delay = 0, as = "div" }: RevealProps) {
-  const reduce = useReducedMotion();
-  const MotionTag = motion[as];
+export function Reveal({ children, className, delay = 0, as: Tag = "div" }: RevealProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [shown, setShown] = useState(false);
 
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setShown(true);
+            io.disconnect();
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+    io.observe(el);
+
+    // Red de seguridad: si por algún motivo no dispara, mostrar igual.
+    const fallback = window.setTimeout(() => setShown(true), 900);
+
+    return () => {
+      io.disconnect();
+      window.clearTimeout(fallback);
+    };
+  }, []);
 
   return (
-    <MotionTag
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
+    <Tag
+      // @ts-expect-error ref genérico para distintos tags
+      ref={ref}
+      className={cn("reveal", shown && "reveal-in", className)}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </MotionTag>
+    </Tag>
   );
 }
