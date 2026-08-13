@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Keylytics">
+  <defs>
+    <linearGradient id="kGrad" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#0B1F3A"/>
+      <stop offset="0.55" stop-color="#0B1F3A"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="iGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F5CE6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <!-- letra i -->
+  <circle cx="178" cy="150" r="40" fill="#0B1F3A"/>
+  <path d="M156 212 h44 v206 l-22 22 -22 -18 z" fill="url(#iGrad)"/>
+  <!-- letra K: barra superior (navy) y barra inferior (gradiente) -->
+  <path d="M304 132 h64 L290 300 258 292 z" fill="#0B1F3A"/>
+  <path d="M262 290 L398 434 h-72 L236 344 z" fill="url(#kGrad)"/>
+</svg>
